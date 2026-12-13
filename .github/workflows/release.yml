@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the website deploy with the new APK
 
 concurrency:
   group: release-${{ github.ref }}
@@ -72,6 +73,13 @@ jobs:
           if [ -f "$notes" ]; then notes_arg=(--notes-file "$notes"); else notes_arg=(--generate-notes); fi
           gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" \
             --title "Geminid Meteor Hunter $GITHUB_REF_NAME" "${notes_arg[@]}"
+
+      # Runs on main: the github-pages environment only accepts deploys from the default branch,
+      # and workflow_dispatch is the one event GITHUB_TOKEN may trigger.
+      - name: Redeploy website with the new APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - name: Remove signing key
         if: always()

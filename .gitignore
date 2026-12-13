@@ -9,3 +9,7 @@ local.properties
 *.keystore
 signing.env
 .DS_Store
+
+# Website: the APK is fetched from the latest release at deploy time
+site/downloads/
+.playwright-mcp/
