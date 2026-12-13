@@ -47,12 +47,12 @@ jobs:
           echo "$GMH_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "GMH_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      - name: Build signed release APK, lint, unit tests
+      - name: Build signed release APK, lint, unit tests (AGP only creates debug unit-test tasks)
         env:
           GMH_KEYSTORE_PASSWORD: ${{ secrets.GMH_KEYSTORE_PASSWORD }}
           GMH_KEY_ALIAS: ${{ secrets.GMH_KEY_ALIAS }}
           GMH_KEY_PASSWORD: ${{ secrets.GMH_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon lintDebug testReleaseUnitTest assembleRelease
+        run: ./gradlew --no-daemon lintDebug testDebugUnitTest assembleRelease
 
       - name: Verify signature and package
         run: |
