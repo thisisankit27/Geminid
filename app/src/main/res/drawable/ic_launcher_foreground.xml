@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Meteor streak -->
+    <path android:fillColor="#2ECC8F"
+        android:pathData="M30,34 L66,62 L62,66 Z" />
+    <!-- Meteor head -->
+    <path android:fillColor="#E8FFF4"
+        android:pathData="M68,64 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- Stars -->
+    <path android:fillColor="#9FB4D9"
+        android:pathData="M40,72 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 M74,38 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M54,44 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+</vector>
