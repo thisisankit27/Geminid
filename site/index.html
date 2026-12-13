@@ -43,7 +43,7 @@
       "name": "Geminid Meteor Hunter",
       "operatingSystem": "Android 10 or newer",
       "applicationCategory": "PhotographyApplication",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.0.1",
       "fileSize": "23MB",
       "downloadUrl": "https://geminid.vibethroughcode.com/downloads/GeminidMeteorHunter.apk",
       "url": "https://geminid.vibethroughcode.com/",
@@ -106,7 +106,7 @@
           "name": "Will it work on my phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It needs Android 10 or newer and a rear camera that allows manual control. We tested it on a moto g(60), so we can't promise every phone behaves the same. The ISO range depends on your sensor. The app is not available for iPhone."
+            "text": "It needs Android 10 or newer and a rear camera that lets apps set exposure and ISO; if yours doesn't, the app tells you instead of shooting. We tested it on a moto g(60) (Snapdragon) and a moto g05 (MediaTek). On phones we haven't measured it uses safe half-second frames, and the built-in Hardware Lab can measure your camera in about two minutes. Not available for iPhone."
           }
         },
         {
@@ -138,7 +138,7 @@
           "name": "Why not a single 30-second exposure like a DSLR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many phones limit how long an app can expose one frame. On the moto g(60) we tested, Android's Camera2 caps it at 0.68 s. So the app takes short frames back to back and stacks them: 10 s = 16 × 0.625 s. Every photo is labelled that way."
+            "text": "Phones claim long exposures, but the light stops adding up well before that: 0.68 s on the moto g(60) we tested, 0.5 s on the moto g05. So the app takes short frames back to back and stacks them: 10 s = 16 × 0.625 s on the g(60). Every photo is labelled that way."
           }
         },
         {
@@ -198,10 +198,10 @@
       <h1 class="hero__title" id="hero-title">Catch meteors with the phone you already own</h1>
       <p class="hero__lede">No DSLR, no tripod. Geminid Meteor Hunter turns an Android phone into an all-night meteor camera. It's free, and you download it right on this page.</p>
       <div class="hero__actions">
-        <a class="btn btn--go" href="downloads/GeminidMeteorHunter.apk" download="GeminidMeteorHunter-v1.0.0.apk" data-dl-link>Download for Android</a>
+        <a class="btn btn--go" href="downloads/GeminidMeteorHunter.apk" download="GeminidMeteorHunter-v1.0.1.apk" data-dl-link>Download for Android</a>
         <a class="btn btn--quiet" href="#how">See how it works</a>
       </div>
-      <p class="hero__meta"><span data-dl="version">v1.0.0</span>, <span data-dl="size">23 MB</span>, Android 10 or newer. Free, no account.</p>
+      <p class="hero__meta"><span data-dl="version">v1.0.1</span>, <span data-dl="size">23 MB</span>, Android 10 or newer. Free, no account.</p>
     </div>
 
     <!-- Radiant labels sit in the sky canvas coordinate space; JS positions them. -->
@@ -272,7 +272,7 @@
         <p>Press the power button and walk away. In the morning your gallery has the photos, one folder per night. One tap makes a timelapse.</p>
       </li>
     </ol>
-    <p class="note">Many phones let apps expose for under a second only (0.68 s on our moto g(60)). So the app stacks short frames taken back to back: 10 s = 16 × 0.625 s. Every photo is labelled that way, and the frames follow each other with no pause in between.</p>
+    <p class="note">Phone sensors only add up light properly for about half a second per frame (0.68 s on our moto g(60), 0.5 s on a moto g05). So the app stacks short frames taken back to back: 10 s = 16 × 0.625 s. Every photo is labelled that way, and the frames follow each other with no pause in between.</p>
   </section>
 
   <!-- ============ FEATURES (definition list, not cards) ============ -->
@@ -346,8 +346,8 @@
         <p>The app is free and open source. You download one APK file right here on this page. No account, no ads.</p>
       </div>
       <div class="download__box">
-        <a class="btn btn--go btn--big" href="downloads/GeminidMeteorHunter.apk" download="GeminidMeteorHunter-v1.0.0.apk" data-dl-link>Download APK</a>
-        <p class="download__meta"><span data-dl="version">v1.0.0</span>, <span data-dl="size">23 MB</span>, Android 10+</p>
+        <a class="btn btn--go btn--big" href="downloads/GeminidMeteorHunter.apk" download="GeminidMeteorHunter-v1.0.1.apk" data-dl-link>Download APK</a>
+        <p class="download__meta"><span data-dl="version">v1.0.1</span>, <span data-dl="size">23 MB</span>, Android 10+</p>
         <p class="download__sha">SHA-256: <code data-dl="sha256">see the .sha256 file</code> <a href="downloads/GeminidMeteorHunter.apk.sha256" download>.sha256</a></p>
       </div>
       <ol class="install">
@@ -356,7 +356,7 @@
         <li>Play Protect may say the developer is unknown, because the app isn't on the Play Store yet. Tap "More details", then "Install anyway".</li>
         <li>Open Geminid Meteor Hunter and allow the camera and notifications.</li>
       </ol>
-      <p class="note">You need Android 10 or newer and a rear camera that supports manual control. Tested on a moto g(60), so other phones may behave differently. Not available for iPhone.</p>
+      <p class="note">You need Android 10 or newer and a rear camera that supports manual control. Tested on a moto g(60) and a moto g05; other phones get safe half-second frames. Not available for iPhone.</p>
     </div>
   </section>
 
@@ -368,11 +368,11 @@
     <div class="faq">
       <!-- copywriter: 7 <details class="faq__item"><summary>Q</summary><p>A</p></details> items; mirror them exactly in FAQPage JSON-LD -->
       <details class="faq__item"><summary>Do I need to keep the screen on or the phone unlocked?</summary><p>No. Press the power button and leave the phone locked. The app runs as a foreground service with a notification, so it keeps shooting with the screen off. A 15-minute test with the screen off gave 72 photos and no failures. You can pause or stop from the notification.</p></details>
-      <details class="faq__item"><summary>Will it work on my phone?</summary><p>It needs Android 10 or newer and a rear camera that allows manual control. We tested it on a moto g(60), so we can't promise every phone behaves the same. The ISO range depends on your sensor. The app is not available for iPhone.</p></details>
+      <details class="faq__item"><summary>Will it work on my phone?</summary><p>It needs Android 10 or newer and a rear camera that lets apps set exposure and ISO; if yours doesn't, the app tells you instead of shooting. We tested it on a moto g(60) (Snapdragon) and a moto g05 (MediaTek). On phones we haven't measured it uses safe half-second frames, and the built-in Hardware Lab can measure your camera in about two minutes. Not available for iPhone.</p></details>
       <details class="faq__item"><summary>Won't it drain the battery or overheat?</summary><p>Shooting all night uses power, so keep the phone on a charger. If the phone gets too hot, the app pauses and resumes when it cools. It warns you if the charger is unplugged, and it stops cleanly at 15% battery when unplugged.</p></details>
       <details class="faq__item"><summary>How much storage does a night take?</summary><p>JPEG photos are 2 to 7 MB each. The Meteor preset takes 360 photos an hour, about 1 to 2.5 GB depending on how bright your sky is. Optional RAW DNG files add about 24 MB per photo. The app warns you below 2 GB free and stops cleanly below 500 MB. It never deletes anything.</p></details>
       <details class="faq__item"><summary>Does the app upload my photos?</summary><p>No. The app has no internet permission, so it can't upload anything. There is no account, no ads and no analytics. Photos save to your gallery in Pictures/GeminidMeteorHunter, with one folder per evening. The source code is on GitHub if you want to check.</p></details>
-      <details class="faq__item"><summary>Why not a single 30-second exposure like a DSLR?</summary><p>Many phones limit how long an app can expose one frame. On the moto g(60) we tested, Android's Camera2 caps it at 0.68 s. So the app takes short frames back to back and stacks them: 10 s = 16 × 0.625 s. Every photo is labelled that way.</p></details>
+      <details class="faq__item"><summary>Why not a single 30-second exposure like a DSLR?</summary><p>Phones claim long exposures, but the light stops adding up well before that: 0.68 s on the moto g(60) we tested, 0.5 s on the moto g05. So the app takes short frames back to back and stacks them: 10 s = 16 × 0.625 s on the g(60). Every photo is labelled that way.</p></details>
       <details class="faq__item"><summary>Can I edit the photos in Lightroom or Snapseed?</summary><p>Yes. Photos are normal JPEG files in your gallery, so any editor opens them. For more room to edit, switch on the optional RAW DNG output, about 24 MB per photo. Each photo's EXIF records how it was made.</p></details>
     </div>
   </section>

@@ -88,6 +88,10 @@ data class ExposurePlan(val frames: Int, val subExposureNs: Long) {
 /** Validation errors are shown to the user; settings are never silently changed. */
 fun ShootSettings.validate(caps: CameraCapabilities): List<String> {
     val problems = mutableListOf<String>()
+    if (!caps.manualSensor) {
+        problems += "This phone's camera doesn't let apps set exposure time and ISO (no Camera2 manual sensor " +
+            "control), so it can't take long night exposures. Photos would silently be auto-exposed, so shooting is disabled."
+    }
     if (iso !in caps.isoRange) {
         problems += "ISO $iso is outside this sensor's range ${caps.isoRange.lower}–${caps.isoRange.upper}."
     }

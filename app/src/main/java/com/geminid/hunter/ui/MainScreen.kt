@@ -238,7 +238,12 @@ private fun PreviewPanel(state: UiState, preview: Bitmap?, active: Boolean, onOp
         if (shown != null) {
             Image(shown.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         } else {
-            Text("No image yet", color = p.textDim, modifier = Modifier.align(Alignment.Center))
+            Text(
+                "Waiting for the first frame from the camera…",
+                color = p.textDim,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.Center).padding(24.dp),
+            )
         }
         Text(
             when {

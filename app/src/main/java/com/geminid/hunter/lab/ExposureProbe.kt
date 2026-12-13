@@ -108,7 +108,7 @@ class ExposureProbe(
         report.put("motoVendorExposureRangeNs", VendorKeys.tryGet(chars, VendorKeys.MOTO_SENSOR_EXPOSURE_RANGE)?.joinToString())
         log("Public exposure range ${report["publicExposureRangeNs"]}, vendor ${report["motoVendorExposureRangeNs"]}")
 
-        val reader = ImageReader.newInstance(4000, 3000, ImageFormat.YUV_420_888, 2)
+        val reader = largestYuvReader(context, cameraId)
         var device: CameraDevice? = null
         val attempts = JSONArray()
         val verified = JSONObject()
@@ -201,7 +201,7 @@ class ExposureProbe(
         executor = Executor { handler.post(it) }
         linearTonemap = true
         val manager = context.getSystemService(CameraManager::class.java)
-        val reader = ImageReader.newInstance(4000, 3000, ImageFormat.YUV_420_888, 2)
+        val reader = largestYuvReader(context, cameraId)
         var device: CameraDevice? = null
         val rows = JSONArray()
         try {
@@ -247,7 +247,9 @@ class ExposureProbe(
         for (i in 0 until rows.length()) {
             val row = rows.getJSONObject(i)
             val lin = row.optDouble("linearity", Double.NaN)
-            if (lin.isNaN() || lin < 0.7 || lin > 1.6) break
+            // 0.9: a sensor that plateaus (moto g05 gathers no extra light from 550 to 800 ms)
+            // must not pass on a frame that is only 10–30 % short of its expected light.
+            if (lin.isNaN() || lin < 0.9 || lin > 1.6) break
             verifiedMs = maxOf(verifiedMs, row.getInt("requestedMs"))
         }
         if (verifiedMs > 0) {
@@ -393,6 +395,14 @@ class ExposureProbe(
             error = if (res == null) "capture failed / no result" else null,
             vendorKeysAccepted = accepted,
         )
+    }
+
+    /** The probe must use a size the camera lists; 4000×3000 doesn't exist on every sensor. */
+    private fun largestYuvReader(context: Context, cameraId: String): ImageReader {
+        val map = context.getSystemService(CameraManager::class.java).getCameraCharacteristics(cameraId)
+            .get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)!!
+        val size = map.getOutputSizes(ImageFormat.YUV_420_888).maxBy { it.width.toLong() * it.height }
+        return ImageReader.newInstance(size.width, size.height, ImageFormat.YUV_420_888, 2)
     }
 
     private fun meanLuma(image: android.media.Image): Double {
