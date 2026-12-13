@@ -17,7 +17,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Pages keys deployments by commit: a second deploy of the same commit reports success but
+  # keeps the first one live. So when a push bumps versionName and its release doesn't exist
+  # yet, skip here and let the release workflow make the only deploy of this commit, with the
+  # new APK.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" != "push" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Release v$v isn't published yet; the release workflow deploys the site with its APK."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: gate
+    if: needs.gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
