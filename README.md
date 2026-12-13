@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/thisisankit27/Geminid/actions/workflows/ci.yml/badge.svg)](https://github.com/thisisankit27/Geminid/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/thisisankit27/Geminid)](https://github.com/thisisankit27/Geminid/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/thisisankit27/Geminid/total?label=downloads&color=2ecc8f)](https://github.com/thisisankit27/Geminid/releases)
 
 A native Android app (Kotlin, Camera2, Jetpack Compose / Material 3) that photographs the night sky unattended, all night: fully manual exposure, ISO, focus and white balance, interval shooting, a foreground service that keeps running with the screen off, thermal/battery/storage watchdogs and crash recovery.
 
