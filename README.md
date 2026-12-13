@@ -5,7 +5,9 @@
 
 A native Android app (Kotlin, Camera2, Jetpack Compose / Material 3) that photographs the night sky unattended, all night: fully manual exposure, ISO, focus and white balance, interval shooting, a foreground service that keeps running with the screen off, thermal/battery/storage watchdogs and crash recovery.
 
-Built and tested on the phone connected over USB: a **moto g(60)** on Android 12 (ADB reports this model, not a Moto G05). See [docs/HARDWARE_REPORT.md](docs/HARDWARE_REPORT.md) for everything measured on it.
+Built and tested on a **moto g(60)** (Android 12, Snapdragon 732G); see [docs/HARDWARE_REPORT.md](docs/HARDWARE_REPORT.md) for everything measured on it. Since v1.0.1 also tested on a **moto g05** (Android 15, MediaTek Helio G81).
+
+**Other phones:** Camera2 advertises 32 s exposures on both phones, but light only adds up proportionally to 0.68 s (g60) and 0.5 s (g05). On a phone that hasn't been measured, the app therefore stacks sub-frames of at most 0.5 s (the photo's total exposure is unchanged) and the Hardware Lab sweep can measure the real limit. Cameras without Camera2 manual sensor control are refused with a message rather than silently auto-exposed.
 
 **Website:** [geminid.vibethroughcode.com](https://geminid.vibethroughcode.com), with the download right on the page. **Download:** the APK is also on the [latest release](https://github.com/thisisankit27/Geminid/releases/latest). Android 10 or newer.
 

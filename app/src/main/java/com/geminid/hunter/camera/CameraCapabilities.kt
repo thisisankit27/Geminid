@@ -66,10 +66,24 @@ data class CameraCapabilities(
          * moto g(60) "hanoip", camera 0: light scales linearly up to 680 ms; at 685 ms and above
          * the frame comes back black while metadata still reports the requested time (the
          * sensor's integration counter wraps). 660 ms leaves a safety margin.
+         *
+         * moto g05 "lamul" (MediaTek Helio G81), camera 0: linear up to 500 ms; from about 550 ms
+         * to 800 ms the frame gathers no more light, and longer exposures take as long as
+         * requested (a 10 s sub-frame meant 10 s before each preview update).
          */
         private val MEASURED_MAX_SUB_EXPOSURE_NS = mapOf(
             "hanoip" to 660_000_000L,
+            "lamul" to 500_000_000L,
         )
+
+        /**
+         * Sub-exposure limit for phones nobody has measured. The advertised range is often far
+         * longer than what the sensor delivers proportionally (32 s advertised on both phones
+         * tested, 0.5–0.68 s real), and long sub-frames also make the live preview wait that long.
+         * Stacking keeps the photo's total exposure the same, so a short safe sub-frame costs
+         * nothing the user asked for. The Hardware Lab sweep can raise it for a specific phone.
+         */
+        const val UNMEASURED_MAX_SUB_EXPOSURE_NS = 500_000_000L
 
         fun load(context: Context): CameraCapabilities {
             val manager = context.getSystemService(CameraManager::class.java)
@@ -89,7 +103,8 @@ data class CameraCapabilities(
             val (maxSub, source) = when {
                 labOverride != null -> labOverride to "measured on this phone (Hardware Lab)"
                 measured != null -> measured to "measured on ${Build.MODEL} (Hardware Lab sweep)"
-                else -> advertised.upper to "advertised by Camera2 (not measured on this phone)"
+                else -> minOf(advertised.upper, UNMEASURED_MAX_SUB_EXPOSURE_NS) to
+                    "safe default; run the Hardware Lab sweep to measure this phone"
             }
             return CameraCapabilities(
                 cameraId = id,
