@@ -7,7 +7,7 @@ A native Android app (Kotlin, Camera2, Jetpack Compose / Material 3) that photog
 
 Built and tested on the phone connected over USB: a **moto g(60)** on Android 12 (ADB reports this model, not a Moto G05). See [docs/HARDWARE_REPORT.md](docs/HARDWARE_REPORT.md) for everything measured on it.
 
-**Download:** get the APK from the [latest release](https://github.com/thisisankit27/Geminid/releases/latest). Android 10 or newer.
+**Website:** [geminid.vibethroughcode.com](https://geminid.vibethroughcode.com), with the download right on the page. **Download:** the APK is also on the [latest release](https://github.com/thisisankit27/Geminid/releases/latest). Android 10 or newer.
 
 ## The one big hardware limit
 
@@ -118,6 +118,8 @@ adb shell am start -n com.geminid.hunter/.lab.LabActivity --ez autorun true --ez
 
 - **CI** ([ci.yml](.github/workflows/ci.yml)) runs on every push to `main` and every pull request. It builds the debug APK, runs lint (new issues fail the build; existing warnings are in `app/lint-baseline.xml`) and the unit tests, and uploads the debug APK as an artifact.
 - **Release** ([release.yml](.github/workflows/release.yml)) runs when a tag `v*` is pushed. It checks that the tag matches `versionName`, builds a release APK signed with the key from the repository secrets, verifies the signature, and publishes a GitHub Release with the APK and its SHA-256. The notes come from `.github/release-notes/<tag>.md`; if that file doesn't exist, GitHub generates them.
+
+- **Website** ([pages.yml](.github/workflows/pages.yml)) deploys `site/` (plain HTML/CSS/JS, no build step) to GitHub Pages on every push to `main` that touches it, and again after each release. It copies the latest release's APK into `site/downloads/` and writes `latest.json` (version, size, SHA-256), which the page reads, so the download button always serves the newest signed APK from the same origin.
 
 To cut a release: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add `.github/release-notes/vX.Y.Z.md`, merge, then:
 

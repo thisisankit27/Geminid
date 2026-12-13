@@ -1,0 +1,73 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  # The release workflow dispatches this on main after publishing a new APK.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch latest APK from release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p site/downloads
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          published=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq .publishedAt)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.apk' --pattern '*.apk.sha256' --dir "$RUNNER_TEMP/rel"
+
+          apks=("$RUNNER_TEMP"/rel/*.apk)
+          if [ "${#apks[@]}" -ne 1 ] || [ ! -f "${apks[0]}" ]; then
+            echo "Expected exactly one .apk in release $tag, found ${#apks[@]}" >&2
+            exit 1
+          fi
+          apk="${apks[0]}"
+
+          cp "$apk" site/downloads/GeminidMeteorHunter.apk
+          cp "$RUNNER_TEMP"/rel/*.apk.sha256 site/downloads/GeminidMeteorHunter.apk.sha256
+
+          bytes=$(stat -c %s site/downloads/GeminidMeteorHunter.apk)
+          sha=$(sha256sum site/downloads/GeminidMeteorHunter.apk | cut -d' ' -f1)
+
+          jq -n \
+            --arg version "$tag" \
+            --arg file "GeminidMeteorHunter-$tag.apk" \
+            --argjson bytes "$bytes" \
+            --arg sha256 "$sha" \
+            --arg published "$published" \
+            '{version: $version, file: $file, bytes: $bytes, sha256: $sha256, published: $published}' \
+            > site/downloads/latest.json
+
+          cat site/downloads/latest.json
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
